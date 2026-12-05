@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1>Expense Tracker</h1>
+
+    <div class="total-card">
+      <p>Total Spent</p>
+      <h2>₹<span id="total">0</span></h2>
+    </div>
+
+    <div class="excel-bar">
+      <span id="excelStatus" class="excel-status">Connecting to expenses.xlsx...</span>
+      <div class="excel-actions">
+        <button type="button" id="refreshBtn" class="excel-btn" title="Reload from expenses.xlsx">Sync</button>
+        <button type="button" id="importBtn" class="excel-btn" title="Import an .xlsx file">Import .xlsx</button>
+        <button type="button" id="exportBtn" class="excel-btn excel-btn-primary" title="Download expenses.xlsx">Download .xlsx</button>
+        <input type="file" id="importFile" accept=".xlsx,.csv" hidden>
+      </div>
+    </div>
+
+    <div id="form">
+      <input type="text" id="title" placeholder="What did you spend on?">
+      <div class="row">
+        <input type="number" id="amount" placeholder="Amount">
+        <select id="category">
+          <option value="Food">Food</option>
+          <option value="Travel">Travel</option>
+          <option value="Shopping">Shopping</option>
+          <option value="Bills">Bills</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <input type="date" id="date">
+      <button id="addBtn">Add Expense</button>
+    </div>
+
+    <ul id="list"></ul>
+    
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
